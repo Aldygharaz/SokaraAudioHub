@@ -1,0 +1,23 @@
+{
+  "id": "hangat",
+  "name": "Warm",
+  "description": "Rich, radio-style warmth",
+  "preampDb": 0.0,
+  "denoiseMix": 0.95,
+  "gateMode": "Expander",
+  "eqGainsDb": [
+    2.5,
+    -1.0,
+    0.5,
+    0.0
+  ],
+  "compThresholdDb": -24.0,
+  "compRatio": 3.0,
+  "compMakeupDb": 6.0,
+  "limiterCeilDb": -1.0,
+  "roomReduction": 0.3,
+  "voiceMatch": 0.5,
+  "deEss": 0.35,
+  "voiceTone": -0.4,
+  "targetLufs": -18.0
+}

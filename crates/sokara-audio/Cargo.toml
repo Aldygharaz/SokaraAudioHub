@@ -1,0 +1,28 @@
+[package]
+name = "sokara-audio"
+version.workspace = true
+edition = "2021"
+authors = ["Sokara Team"]
+description = "Hardware audio I/O, WASAPI stream management, SPSC ring buffer, and drift control."
+
+[dependencies]
+sokara-core = { path = "../sokara-core" }
+cpal = "0.15"
+rtrb = "0.3"
+rubato = "0.16"
+realfft = "3.5"
+parking_lot = "0.12"
+tracing = "0.1"
+
+# Windows Platform Integration
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_Media_Audio",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Media"
+] }
+
+[dev-dependencies]
+hound = "3.5"

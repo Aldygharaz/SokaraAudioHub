@@ -1,0 +1,24 @@
+[workspace]
+members = [
+    "crates/sokara-core",
+    "crates/sokara-cli",
+    "crates/sokara-audio",
+    "crates/sokara-app",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.16.0"
+edition = "2021"
+authors = ["Sokara Team"]
+license = "MIT"
+repository = "https://github.com/Aldygharaz/SokaraAudioHub"
+homepage = "https://github.com/Aldygharaz/SokaraAudioHub"
+readme = "README.md"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = true

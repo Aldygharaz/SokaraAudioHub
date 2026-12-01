@@ -1,0 +1,14 @@
+[package]
+name = "sokara-core"
+version.workspace = true
+edition = "2021"
+description = "Pure DSP audio processing engine for Sokara Audio Hub"
+authors = ["Sokara Audio Hub Team"]
+
+[dependencies]
+nnnoiseless = "0.5"
+num-traits = "0.2"
+realfft = "3"
+
+[dev-dependencies]
+hound = "3.5"

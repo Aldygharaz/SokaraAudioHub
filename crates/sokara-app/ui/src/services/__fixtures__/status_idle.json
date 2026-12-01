@@ -1,0 +1,17 @@
+{
+  "activeInputDevice": null,
+  "activeOutputDevice": null,
+  "activePreset": "hangat",
+  "appVersion": "v0.16.0 · 20 Nov 03:57",
+  "buildTime": "20 Nov 03:57",
+  "bypass": false,
+  "gitHash": "nogit",
+  "isDevBuild": true,
+  "isInstalled": false,
+  "lastError": null,
+  "mute": false,
+  "reconnectAttempt": 0,
+  "state": "Idle",
+  "vbCableInstalled": true,
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+{
+  "data": null,
+  "error": {
+    "code": "INVALID_VALUE",
+    "message": "Value for parameter 'preampDb' is invalid"
+  },
+  "id": "err-test-1",
+  "ok": false
+}

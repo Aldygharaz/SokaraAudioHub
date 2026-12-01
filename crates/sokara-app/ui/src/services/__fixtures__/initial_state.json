@@ -1,0 +1,296 @@
+{
+  "appVersion": "v0.16.0 · 20 Nov 03:57",
+  "buildTime": "20 Nov 03:57",
+  "devices": {
+    "inputs": [
+      {
+        "channels": 1,
+        "id": "{0.0.1.00000000}.{dummy-mic-guid}",
+        "isDefault": true,
+        "isVirtualCable": false,
+        "name": "Realtek High Definition Audio",
+        "sampleRate": 48000
+      },
+      {
+        "channels": 2,
+        "id": "{0.0.1.00000000}.{dummy-cable-in}",
+        "isDefault": false,
+        "isVirtualCable": true,
+        "name": "CABLE Output (VB-Audio Virtual Cable)",
+        "sampleRate": 48000
+      }
+    ],
+    "outputs": [
+      {
+        "channels": 2,
+        "id": "{0.0.0.00000000}.{dummy-speaker-guid}",
+        "isDefault": true,
+        "isVirtualCable": false,
+        "name": "Realtek Speakers",
+        "sampleRate": 48000
+      },
+      {
+        "channels": 2,
+        "id": "{0.0.0.00000000}.{dummy-cable-out}",
+        "isDefault": false,
+        "isVirtualCable": true,
+        "name": "CABLE Input (VB-Audio Virtual Cable)",
+        "sampleRate": 48000
+      }
+    ]
+  },
+  "gitHash": "nogit",
+  "isDevBuild": true,
+  "isInstalled": false,
+  "isRunningInstalled": false,
+  "monitor": {
+    "deviceId": null,
+    "deviceName": null,
+    "enabled": false,
+    "gainDb": -6.0,
+    "lastError": null,
+    "latencyMs": 0.0,
+    "source": "processed",
+    "state": "Off"
+  },
+  "params": {
+    "bypass": false,
+    "compEnabled": true,
+    "compMakeupDb": 6.0,
+    "compRatio": 3.0,
+    "compThresholdDb": -24.0,
+    "deEss": 0.5,
+    "denoiseMix": 0.800000011920929,
+    "eqGainsDb": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gateMode": "Expander",
+    "humMode": "auto",
+    "limiterCeilDb": -1.0,
+    "mute": false,
+    "outputLoudness": "Standard",
+    "preampDb": 0.0,
+    "roomReduction": 0.6000000238418579,
+    "voiceMatch": 0.699999988079071,
+    "voiceTone": 0.0
+  },
+  "presets": [
+    {
+      "compMakeupDb": 0.0,
+      "compRatio": 2.0,
+      "compThresholdDb": -22.0,
+      "deEss": 0.3499999940395355,
+      "denoiseMix": 0.800000011920929,
+      "description": "Clean and true to your voice",
+      "eqGainsDb": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gateMode": "Expander",
+      "id": "natural",
+      "limiterCeilDb": -1.0,
+      "name": "Natural",
+      "preampDb": 0.0,
+      "roomReduction": 0.30000001192092896,
+      "targetLufs": -18.0,
+      "voiceMatch": 0.5,
+      "voiceTone": -0.10000000149011612
+    },
+    {
+      "compMakeupDb": 6.0,
+      "compRatio": 3.0,
+      "compThresholdDb": -24.0,
+      "deEss": 0.4000000059604645,
+      "denoiseMix": 0.949999988079071,
+      "description": "For deep voices: less boom, more clarity",
+      "eqGainsDb": [
+        -0.5,
+        -1.0,
+        1.5,
+        1.0
+      ],
+      "gateMode": "Expander",
+      "id": "clear",
+      "limiterCeilDb": -1.0,
+      "name": "Clear",
+      "preampDb": 0.0,
+      "roomReduction": 0.30000001192092896,
+      "targetLufs": -18.0,
+      "voiceMatch": 0.5,
+      "voiceTone": 0.0
+    },
+    {
+      "compMakeupDb": 6.0,
+      "compRatio": 3.0,
+      "compThresholdDb": -24.0,
+      "deEss": 0.3499999940395355,
+      "denoiseMix": 0.949999988079071,
+      "description": "Rich, radio-style warmth",
+      "eqGainsDb": [
+        2.5,
+        -1.0,
+        0.5,
+        0.0
+      ],
+      "gateMode": "Expander",
+      "id": "hangat",
+      "limiterCeilDb": -1.0,
+      "name": "Warm",
+      "preampDb": 0.0,
+      "roomReduction": 0.30000001192092896,
+      "targetLufs": -18.0,
+      "voiceMatch": 0.5,
+      "voiceTone": -0.4000000059604645
+    },
+    {
+      "compMakeupDb": 6.0,
+      "compRatio": 3.0,
+      "compThresholdDb": -24.0,
+      "deEss": 0.4000000059604645,
+      "denoiseMix": 0.949999988079071,
+      "description": "Cuts through game audio",
+      "eqGainsDb": [
+        1.5,
+        -1.0,
+        1.5,
+        1.5
+      ],
+      "gateMode": "Expander",
+      "id": "streaming",
+      "limiterCeilDb": -1.0,
+      "name": "Streaming",
+      "preampDb": 0.0,
+      "roomReduction": 0.30000001192092896,
+      "targetLufs": -16.0,
+      "voiceMatch": 0.5,
+      "voiceTone": 0.0
+    },
+    {
+      "compMakeupDb": 8.0,
+      "compRatio": 4.0,
+      "compThresholdDb": -26.0,
+      "deEss": 0.4000000059604645,
+      "denoiseMix": 0.8999999761581421,
+      "description": "Full, close and polished",
+      "eqGainsDb": [
+        3.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "gateMode": "Expander",
+      "id": "podcast",
+      "limiterCeilDb": -1.0,
+      "name": "Podcast",
+      "preampDb": 0.0,
+      "roomReduction": 0.30000001192092896,
+      "targetLufs": -16.0,
+      "voiceMatch": 0.5,
+      "voiceTone": 0.0
+    },
+    {
+      "compMakeupDb": 4.0,
+      "compRatio": 2.0,
+      "compThresholdDb": -22.0,
+      "deEss": 0.3499999940395355,
+      "denoiseMix": 1.0,
+      "description": "Clear speech, typing removed",
+      "eqGainsDb": [
+        -1.0,
+        -1.5,
+        2.0,
+        0.0
+      ],
+      "gateMode": "Expander",
+      "id": "meeting",
+      "limiterCeilDb": -1.0,
+      "name": "Meeting",
+      "preampDb": 0.0,
+      "roomReduction": 0.44999998807907104,
+      "targetLufs": -18.0,
+      "voiceMatch": 0.4000000059604645,
+      "voiceTone": 0.0
+    },
+    {
+      "compMakeupDb": 6.0,
+      "compRatio": 3.0,
+      "compThresholdDb": -24.0,
+      "deEss": 0.4000000059604645,
+      "denoiseMix": 1.0,
+      "description": "Maximum noise removal",
+      "eqGainsDb": [
+        -0.5,
+        -1.5,
+        2.5,
+        0.5
+      ],
+      "gateMode": "Expander",
+      "id": "berisik",
+      "limiterCeilDb": -1.0,
+      "name": "Noisy Room",
+      "preampDb": 0.0,
+      "roomReduction": 0.44999998807907104,
+      "targetLufs": -18.0,
+      "voiceMatch": 0.5,
+      "voiceTone": 0.0
+    }
+  ],
+  "settings": {
+    "active_preset": "natural",
+    "autoStart": false,
+    "bypass": false,
+    "closeToTray": true,
+    "closeToTrayMigrated": true,
+    "deEss": 0.3499999940395355,
+    "denoise_mix": 0.800000011920929,
+    "firstRunDone": true,
+    "hotkeyMute": {
+      "combo": "Ctrl+Alt+M",
+      "enabled": false
+    },
+    "hotkeyMuteEnabled": false,
+    "hotkeyMuteMigrated": true,
+    "humMode": "auto",
+    "input_device_id": null,
+    "launchAtLogin": false,
+    "monitorDeviceId": null,
+    "mute": false,
+    "muteSoundConfirm": true,
+    "muteSoundConfirmMigrated": true,
+    "output_device_id": null,
+    "preamp_db": 0.0,
+    "roomReduction": 0.30000001192092896,
+    "voiceMatch": 0.5,
+    "voiceProfiles": {},
+    "voiceTone": -0.4000000059604645,
+    "warmth_db": 0.0,
+    "windowHeight": 680.0,
+    "windowWidth": 1000.0
+  },
+  "status": {
+    "activeInputDevice": null,
+    "activeOutputDevice": null,
+    "activePreset": "hangat",
+    "appVersion": "v0.16.0 · 20 Nov 03:57",
+    "buildTime": "20 Nov 03:57",
+    "bypass": false,
+    "gitHash": "nogit",
+    "isDevBuild": true,
+    "isInstalled": false,
+    "lastError": null,
+    "mute": false,
+    "reconnectAttempt": 0,
+    "state": "Idle",
+    "vbCableInstalled": true,
+    "warnings": []
+  },
+  "suggested": {
+    "inputDeviceId": "{0.0.1.00000000}.{dummy-mic-guid}",
+    "outputDeviceId": "{0.0.0.00000000}.{dummy-cable-out}"
+  }
+}

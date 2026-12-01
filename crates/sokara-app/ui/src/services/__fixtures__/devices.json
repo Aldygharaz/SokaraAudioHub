@@ -1,0 +1,38 @@
+{
+  "inputs": [
+    {
+      "channels": 1,
+      "id": "{0.0.1.00000000}.{dummy-mic-guid}",
+      "isDefault": true,
+      "isVirtualCable": false,
+      "name": "Realtek High Definition Audio",
+      "sampleRate": 48000
+    },
+    {
+      "channels": 2,
+      "id": "{0.0.1.00000000}.{dummy-cable-in}",
+      "isDefault": false,
+      "isVirtualCable": true,
+      "name": "CABLE Output (VB-Audio Virtual Cable)",
+      "sampleRate": 48000
+    }
+  ],
+  "outputs": [
+    {
+      "channels": 2,
+      "id": "{0.0.0.00000000}.{dummy-speaker-guid}",
+      "isDefault": true,
+      "isVirtualCable": false,
+      "name": "Realtek Speakers",
+      "sampleRate": 48000
+    },
+    {
+      "channels": 2,
+      "id": "{0.0.0.00000000}.{dummy-cable-out}",
+      "isDefault": false,
+      "isVirtualCable": true,
+      "name": "CABLE Input (VB-Audio Virtual Cable)",
+      "sampleRate": 48000
+    }
+  ]
+}

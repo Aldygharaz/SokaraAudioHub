@@ -1,0 +1,45 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+
+# Build, Release & Executables
+/release/
+*.etl
+*.exe
+*.old
+*.zip
+/reports/
+
+# Web / IDE / OS Artifacts
+/node_modules/
+node_modules/
+dist/
+**/*.WebView2/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Audio test artifacts & local logs
+*.wav
+*.log
+out.txt
+
+# Secrets & Certificates
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local archives, personal voice recordings, scratch scripts & internal dev plans
+/old usang/
+/Suara recordku/
+/scratch/
+/PLAN_v*.md
+/docs/*
+!/docs/QUICKSTART.txt

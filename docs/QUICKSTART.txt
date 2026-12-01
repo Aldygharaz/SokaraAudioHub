@@ -1,0 +1,28 @@
+SOKARA AUDIO HUB (v0.16.0) - QUICK START (Windows 10/11 x64)
+================================================================
+
+1. INSTALL VIRTUAL AUDIO CABLE (Required once)
+   Download and install VB-Audio Virtual Cable:
+   https://vb-audio.com/Cable/
+   (Restart Windows if the installer asks.)
+
+2. RUN SOKARA AUDIO HUB
+   - Double-click SokaraAudioHub.exe (portable, no MSVC runtime install needed).
+   - Select your physical microphone as Input.
+   - Keep Output set to: CABLE Input (VB-Audio Virtual Cable).
+   - Click the Start button (power orb) and run Voice Test to preview Original vs With Sokara.
+
+3. CONNECT DISCORD / OBS / ZOOM
+   - Discord: User Settings > Voice & Video > Input Device: "CABLE Output (VB-Audio Virtual Cable)"
+     Turn OFF Krisp noise suppression and Automatic gain control (Sokara already cleans).
+   - OBS: Add "Audio Input Capture" > Device: "CABLE Output (VB-Audio Virtual Cable)"
+     Leave OBS mic filters off.
+   - Zoom: Settings > Audio > Microphone: "CABLE Output (VB-Audio Virtual Cable)"
+     Set background noise suppression to Low and uncheck "Automatically adjust volume".
+
+TIP FOR USB / WINDOWS MIC USERS
+   If Voice Test shows "Mic is noisy before Sokara", check Windows Sound settings
+   for Audio enhancements / Voice clarity, mic volume, and Microphone Boost (0 dB),
+   then right-click the Sokara tray icon -> Quit and open Sokara again.
+
+Project & Source: https://github.com/Aldygharaz/SokaraAudioHub

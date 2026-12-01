@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  rust-check:
+    name: Rust Audio Engine & Native App (Windows)
+    runs-on: windows-latest
+    env:
+      SOKARA_SKIP_VOICE_FILES: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cargo Format Check
+        run: cargo fmt --all -- --check
+
+      - name: Cargo Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Cargo Test
+        run: cargo test --workspace -- --test-threads=1
+
+      - name: Build Release App
+        run: cargo build --release -p sokara-app

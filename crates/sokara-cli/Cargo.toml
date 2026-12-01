@@ -1,0 +1,10 @@
+[package]
+name = "sokara-cli"
+version.workspace = true
+edition = "2021"
+description = "Offline WAV processor and benchmarking CLI for Sokara Audio Hub"
+authors = ["Sokara Audio Hub Team"]
+
+[dependencies]
+sokara-core = { path = "../sokara-core" }
+hound = "3.5"
