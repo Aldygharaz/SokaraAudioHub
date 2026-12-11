@@ -3,21 +3,36 @@
 //! Uses a global counting allocator to ensure that running rate conversion, frame accumulation,
 //! and DSP pipeline processing for 10 seconds of synthetic audio performs 0 heap allocations
 //! once initialization is complete.
+//!
+//! v26: tracking is PER THREAD. The old global flag also counted allocations made by the test
+//! harness / other test threads during the measurement window, which made this test fail
+//! randomly (~1 in 12 parallel runs) even though the audio loop itself never allocates.
 
 use std::alloc::{GlobalAlloc, Layout, System};
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::cell::Cell;
 
 struct CountingAllocator;
 
-static TRACK_ALLOC: AtomicBool = AtomicBool::new(false);
-static ALLOC_COUNT: AtomicUsize = AtomicUsize::new(0);
+thread_local! {
+    // const-initialised, no destructor: reading it never allocates (safe inside the allocator)
+    static TRACK_ALLOC: Cell<bool> = const { Cell::new(false) };
+    static ALLOC_COUNT: Cell<usize> = const { Cell::new(0) };
+}
 
 unsafe impl GlobalAlloc for CountingAllocator {
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if TRACK_ALLOC.load(Ordering::SeqCst) {
-            ALLOC_COUNT.fetch_add(1, Ordering::SeqCst);
+        if TRACK_ALLOC.with(|t| t.get()) {
+            ALLOC_COUNT.with(|c| c.set(c.get() + 1));
         }
         System.alloc(layout)
+    }
+
+    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+        // a Vec growing inside the loop is an allocation too
+        if TRACK_ALLOC.with(|t| t.get()) {
+            ALLOC_COUNT.with(|c| c.set(c.get() + 1));
+        }
+        System.realloc(ptr, layout, new_size)
     }
 
     unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
@@ -72,8 +87,8 @@ fn test_zero_alloc_pipeline(from_rate: u32, to_rate: u32) {
 
     // 2. Begin strict zero-allocation measurement for 10 seconds of simulated audio
     // 10 seconds = 1000 chunks of 10 ms each
-    ALLOC_COUNT.store(0, Ordering::SeqCst);
-    TRACK_ALLOC.store(true, Ordering::SeqCst);
+    ALLOC_COUNT.with(|c| c.set(0));
+    TRACK_ALLOC.with(|t| t.set(true));
 
     for _ in 0..1000 {
         raw_chunk.clear();
@@ -90,8 +105,8 @@ fn test_zero_alloc_pipeline(from_rate: u32, to_rate: u32) {
         }
     }
 
-    TRACK_ALLOC.store(false, Ordering::SeqCst);
-    let allocs = ALLOC_COUNT.load(Ordering::SeqCst);
+    TRACK_ALLOC.with(|t| t.set(false));
+    let allocs = ALLOC_COUNT.with(|c| c.get());
 
     assert_eq!(
         allocs, 0,
