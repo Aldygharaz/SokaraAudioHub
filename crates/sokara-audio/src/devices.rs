@@ -42,6 +42,19 @@ impl std::fmt::Display for DevicePairError {
 
 impl std::error::Error for DevicePairError {}
 
+/// cpal 0.15 caches its WASAPI device enumerator in a process-wide static, but initialises COM
+/// per thread. Once every COM thread has exited, the next enumeration can crash with an access
+/// violation, so hold one MTA reference for the lifetime of the process.
+#[cfg(windows)]
+fn keep_com_alive() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| unsafe {
+        let mut cookie = std::mem::zeroed();
+        // never released on purpose
+        windows_sys::Win32::System::Com::CoIncrementMTAUsage(&mut cookie);
+    });
+}
+
 /// Device manager using WASAPI (or standard CPAL host).
 pub struct DeviceManager {
     host: Host,
@@ -49,6 +62,8 @@ pub struct DeviceManager {
 
 impl DeviceManager {
     pub fn new() -> Self {
+        #[cfg(windows)]
+        keep_com_alive();
         Self {
             host: cpal::default_host(),
         }
