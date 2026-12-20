@@ -102,9 +102,7 @@ impl SpectrumAnalyzer {
         for (i, &sample) in samples.iter().take(len).enumerate() {
             self.fft_input[i] = sample * self.hann_window[i];
         }
-        for i in len..FFT_SIZE {
-            self.fft_input[i] = 0.0;
-        }
+        self.fft_input[len..].fill(0.0);
 
         // Forward Real FFT
         let _ = self.plan.process_with_scratch(
@@ -125,8 +123,7 @@ impl SpectrumAnalyzer {
             let pwr = if range.bin_span >= 1.0 && range.bin_end > range.bin_start {
                 let mut sum = 0.0f32;
                 let count = (range.bin_end - range.bin_start + 1) as f32;
-                for b in range.bin_start..=range.bin_end {
-                    let c = self.fft_output[b];
+                for c in &self.fft_output[range.bin_start..=range.bin_end] {
                     sum += c.re * c.re + c.im * c.im;
                 }
                 sum / (count * ((FFT_SIZE * FFT_SIZE) as f32))
