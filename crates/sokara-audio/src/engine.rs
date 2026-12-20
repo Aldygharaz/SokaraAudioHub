@@ -1412,9 +1412,8 @@ mod tests {
 
         // 2. Engine stops -> gains reset to 0.0, converged resets to false
         engine.stop();
-        for i in 0..8 {
-            let loaded =
-                f32::from_bits(engine.telemetry.voice_match_gains[i].load(Ordering::SeqCst));
+        for (i, gain) in engine.telemetry.voice_match_gains.iter().enumerate() {
+            let loaded = f32::from_bits(gain.load(Ordering::SeqCst));
             assert_eq!(loaded, 0.0, "Band {} not zeroed after stop", i);
         }
         assert!(!engine
@@ -1424,9 +1423,8 @@ mod tests {
 
         // 3. Mic B (new mic with no saved profile) preloads default [0.0; 8]
         engine.preload_voice_match_profile([0.0; 8]);
-        for i in 0..8 {
-            let loaded =
-                f32::from_bits(engine.telemetry.voice_match_gains[i].load(Ordering::SeqCst));
+        for (i, gain) in engine.telemetry.voice_match_gains.iter().enumerate() {
+            let loaded = f32::from_bits(gain.load(Ordering::SeqCst));
             assert_eq!(loaded, 0.0, "Band {} contaminated by previous mic", i);
         }
         assert!(!engine
